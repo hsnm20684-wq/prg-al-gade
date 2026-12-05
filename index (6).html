@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1228">
+<title>مطعم برج الجدي - منذ 1997 | بغداد</title>
+<meta name="description" content="مطعم برج الجدي في بغداد: مشاوي وشاورما وبرگر وبيتزا وكنتاكي. تصفح المنيو واطلب عبر واتساب.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ========== الألوان العامة (عدّلها من هنا) ========== */
+:root{
+  --bg:#faf5ea; --card:#fff; --red:#7a1228; --red-dark:#560b1b;
+  --gold:#b8863b; --gold-light:#ecd9ae; --ink:#2a1a14; --muted:#7a6a60;
+  --line:#eadfcb; --green:#17713c; --danger:#b42318;
+  --shadow:0 6px 22px rgba(86,11,27,.08); --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+
+/* ===== الأزرار والحقول ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 20px;border-radius:12px;font-weight:700;transition:.2s}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{filter:brightness(.93)}
+.btn-line{border:2px solid var(--gold);color:var(--red);background:#fff}.btn-line:hover{background:var(--gold-light)}
+.btn-green{background:#128c4a;color:#fff}.btn-green:hover{filter:brightness(.92)}
+.btn:disabled{background:#d8d0c6;color:#7d746b;cursor:not-allowed;filter:none}
+.btn-sm{padding:6px 12px;font-size:.88rem;border-radius:10px}
+.field{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.field:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(184,134,59,.18)}
+.field.invalid{border-color:var(--danger)}
+label.lbl{display:block;font-weight:700;font-size:.9rem;margin:10px 0 4px}
+
+/* ===== الشريط العلوي ===== */
+header{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow)}
+.head{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.logo{width:46px;height:46px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:900;font-size:1.3rem;border:2px solid var(--gold-light)}
+.brand h1{font-size:1.15rem;line-height:1.3}
+.brand small{color:var(--gold-light);font-size:.78rem}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button{color:#fff;padding:6px 12px;border-radius:10px;white-space:nowrap;font-weight:600;font-size:.92rem}
+nav button:hover{background:rgba(255,255,255,.13)}
+.cart-btn{background:#fff;color:var(--red);padding:8px 14px;border-radius:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.badge{background:var(--gold);color:#fff;border-radius:20px;min-width:24px;padding:0 7px;font-size:.82rem;text-align:center}
+@media(max-width:760px){nav{order:3;width:100%}}
+
+/* ===== القسم التعريفي ===== */
+.hero{background:
+  radial-gradient(circle at 15% 20%,rgba(184,134,59,.28),transparent 45%),
+  linear-gradient(135deg,var(--red-dark),var(--red));
+  color:#fff;text-align:center;padding:54px 0 62px;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:12px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 14px,transparent 14px 22px)}
+.since{display:inline-block;border:1px solid var(--gold);color:var(--gold-light);padding:2px 16px;border-radius:30px;font-size:.85rem}
+.hero h2{font-size:clamp(1.7rem,5vw,2.8rem);font-weight:900;margin:14px 0 8px;line-height:1.4}
+.hero p{max-width:620px;margin:0 auto 24px;color:#f6e9e0}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ===== المنيو ===== */
+main section.menu{padding:30px 0 50px;scroll-margin-top:110px}
+.toolbar{display:flex;flex-direction:column;gap:12px;margin-bottom:10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tab{padding:8px 16px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:700;white-space:nowrap;font-size:.92rem}
+.tab.active{background:var(--red);border-color:var(--red);color:#fff}
+.cat-title{margin:26px 0 14px;font-size:1.3rem;font-weight:900;display:flex;align-items:center;gap:10px;scroll-margin-top:130px}
+.cat-title::after{content:"";flex:1;height:2px;background:linear-gradient(to left,var(--gold),transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative}
+.card .icon{font-size:2.4rem;background:var(--bg);border-radius:12px;text-align:center;padding:8px}
+.card h4{font-size:1.08rem}
+.card .note{color:var(--muted);font-size:.86rem;flex:1}
+.price{color:var(--red);font-weight:900;font-size:1.12rem}
+.card.out{background:#f6f2ec}
+.card.out .icon{filter:grayscale(1);opacity:.55}
+.out-tag{position:absolute;top:26px;inset-inline-start:26px;background:var(--danger);color:#fff;padding:2px 12px;border-radius:20px;font-weight:700;font-size:.8rem}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+
+/* ===== النوافذ والسلة الجانبية ===== */
+.overlay{position:fixed;inset:0;background:rgba(30,10,8,.55);z-index:50;display:flex}
+.drawer{background:var(--bg);width:min(460px,100%);height:100%;margin-inline-start:auto;display:flex;flex-direction:column}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--red);color:#fff}
+.close{color:inherit;font-size:1.6rem;line-height:1;padding:0 8px}
+.panel-body{padding:16px;overflow-y:auto;flex:1}
+.line{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.line.bad{border-color:var(--danger);background:#fff4f2}
+.line-top{display:flex;justify-content:space-between;gap:10px}
+.line-ctl{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:10px;background:var(--gold-light);font-weight:900;font-size:1.1rem}
+.del{color:var(--danger);font-weight:700;font-size:.88rem}
+.totals{background:#fff;border:1.5px dashed var(--gold);border-radius:14px;padding:12px;margin:14px 0}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-weight:900;font-size:1.15rem;color:var(--red);border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.types label{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:700;cursor:pointer;font-size:.9rem}
+.types label:has(input:checked){border-color:var(--red);background:#fbeef0;color:var(--red)}
+.error{color:var(--danger);font-weight:700;font-size:.9rem;margin:10px 0}
+.center{align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--bg);border-radius:var(--radius);width:min(420px,100%);max-height:92vh;overflow:hidden;display:flex;flex-direction:column}
+.modal.wide{width:min(720px,100%)}
+
+/* ===== لوحة المدير ===== */
+#adminView{padding:24px 0 50px}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);border-top:4px solid var(--gold)}
+.stat b{display:block;font-size:1.45rem;color:var(--red)}
+.stat span{color:var(--muted);font-size:.85rem}
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:16px;box-shadow:var(--shadow)}
+.box h3{margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 12px;align-items:end}
+.row{display:grid;grid-template-columns:1.2fr 1.6fr auto auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.row small{display:block;color:var(--muted)}
+.prices{display:flex;flex-wrap:wrap;gap:8px}
+.prices label{font-size:.8rem;color:var(--muted);flex:1;min-width:100px}
+.prices input{padding:6px 10px}
+.switch{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;font-size:.88rem;min-width:112px}
+.switch input{appearance:none;width:46px;height:26px;border-radius:30px;background:var(--danger);position:relative;cursor:pointer;flex:none}
+.switch input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;right:3px;transition:.2s}
+.switch input:checked{background:var(--green)}
+.switch input:checked::after{right:23px}
+.switch .on{color:var(--green)}.switch .off{color:var(--danger)}
+@media(max-width:700px){.row{grid-template-columns:1fr auto}.row .info,.row .prices{grid-column:1/-1}}
+.warn{background:#fff7e0;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-bottom:14px}
+textarea.json{height:45vh;direction:ltr;text-align:left;font-family:monospace;font-size:.8rem}
+
+/* ===== التنبيه والتذييل ===== */
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:30px;z-index:80;font-size:.9rem;max-width:92%;text-align:center}
+footer{background:var(--ink);color:#e9dccd;text-align:center;padding:26px 16px;border-top:4px solid var(--gold)}
+footer .dev{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.85rem;color:#bfae9e}
+footer .dev button{border:1px solid var(--gold);color:var(--gold-light);padding:3px 14px;border-radius:20px;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* ===== إضافة: الباركود وإشعار الكاشير ===== */
+.qr-btn{border:1.5px solid var(--gold-light);color:#fff;padding:7px 12px;border-radius:12px;font-weight:700;font-size:.9rem}
+.types{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+#qrCanvas{display:block;width:min(260px,100%);margin:0 auto 12px;border-radius:12px;border:2px solid var(--gold)}
+.qr-link{direction:ltr;text-align:center;font-size:.8rem;color:var(--muted);word-break:break-all;margin-bottom:12px}
+#toast.with-action{display:flex;align-items:center;gap:12px;width:max-content;border-radius:16px;padding:8px 10px 8px 16px}
+#toast button{background:#128c4a;color:#fff;border-radius:20px;padding:6px 14px;font-weight:700;white-space:nowrap}
+@media(max-width:420px){.head{gap:6px}.brand h1{font-size:.95rem}.brand small{font-size:.66rem}.logo,.qr-btn .long{display:none}.qr-btn,.cart-btn{padding:6px 8px;font-size:.8rem;gap:5px}}
+/* ===== إضافة: العناوين الفرعية وبطاقات مضغوطة للموبايل ===== */
+.group-title{margin:16px 0 10px;color:var(--red);font-size:1.02rem;border-inline-start:4px solid var(--gold);padding-inline-start:10px}
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr;gap:10px}
+  .card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 12px;padding:12px;align-content:start}
+  .card .icon{grid-row:span 2;font-size:1.6rem;padding:4px;align-self:start}
+  .card h4{align-self:center}
+  .card .note{grid-column:2}
+  .card .note:empty{display:none}
+  .card select,.card .card-foot{grid-column:1/-1}
+  .out-tag{position:static;grid-column:1/-1;justify-self:start;order:-1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap head">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">ج</div>
+      <div><h1>مطعم برج الجدي</h1><small>تأسس عام 1997 - بغداد</small></div>
+    </div>
+    <nav id="nav" aria-label="أقسام المنيو"></nav>
+    <button class="qr-btn" data-action="qr">▦ باركود<span class="long"> الطلب</span></button>
+    <button class="cart-btn" data-action="open-cart">🛒 السلة <span class="badge" id="count">0</span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ========== واجهة الزبائن ========== -->
+  <div id="customerView">
+    <section class="hero">
+      <div class="wrap">
+        <span class="since">منذ 1997</span>
+        <h2>طعم بغداد الأصيل<br>على مائدتك</h2>
+        <p>مشاوي بلحوم عراقية، شاورما لحم ودجاج، برگر، بيتزا، كنتاكي عراقي وسناك. كل ما تشتهيه تحت سقف واحد.</p>
+        <div class="actions">
+          <button class="btn btn-gold" data-action="browse">تصفح المنيو</button>
+          <button class="btn btn-line" data-action="order-now">اطلب الآن</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="wrap">
+        <div class="toolbar">
+          <input type="search" class="field" id="search" placeholder="🔍 ابحث عن وجبة بالاسم..." aria-label="بحث في المنيو">
+          <div class="tabs" id="tabs"></div>
+        </div>
+        <div id="list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== لوحة المدير ========== -->
+  <div id="adminView" hidden>
+    <div class="wrap">
+      <div class="admin-top">
+        <h2>⚙️ لوحة تحكم المدير</h2>
+        <button class="btn btn-red" data-action="exit-admin">العودة لواجهة الزبائن</button>
+      </div>
+      <p class="warn">⚠️ التعديلات تُحفظ على <b>هذا الجهاز والمتصفح فقط</b>. حتى تظهر لكل الزبائن: اضغط «نسخ بيانات المنيو (JSON)» والصقها في الكود ثم ارفع الملف إلى GitHub.</p>
+      <div class="stats" id="stats"></div>
+
+      <div class="box">
+        <h3>🚚 إعدادات التوصيل والواتساب</h3>
+        <form id="settingsForm" class="form-grid" novalidate>
+          <div><label class="lbl" for="sFee">أجور التوصيل (د.ع)</label><input class="field" id="sFee" inputmode="numeric"></div>
+          <div><label class="lbl" for="sPhone">رقم واتساب المطعم</label><input class="field" id="sPhone" inputmode="tel" dir="ltr"></div>
+          <button class="btn btn-red">حفظ الإعدادات</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h3>➕ إضافة وجبة جديدة</h3>
+        <form id="addForm" class="form-grid" novalidate>
+          <div><label class="lbl" for="aName">اسم الوجبة</label><input class="field" id="aName" maxlength="60"></div>
+          <div><label class="lbl" for="aCat">القسم</label><select class="field" id="aCat"></select></div>
+          <div><label class="lbl" for="aPrice">السعر (د.ع)</label><input class="field" id="aPrice" inputmode="numeric"></div>
+          <div><label class="lbl" for="aAvail">التوفر</label><select class="field" id="aAvail"><option value="1">متوفر</option><option value="0">غير متوفر</option></select></div>
+          <div><label class="lbl" for="aNote">ملاحظة / وصف</label><input class="field" id="aNote" maxlength="120"></div>
+          <button class="btn btn-gold">إضافة الوجبة</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h3>🍽️ الأسعار والتوفر</h3>
+        <div class="form-grid">
+          <input type="search" class="field" id="adminSearch" placeholder="بحث باسم الصنف..." aria-label="بحث في الأصناف">
+          <select class="field" id="adminCat" aria-label="فلترة حسب القسم"></select>
+        </div>
+        <div id="adminList"></div>
+      </div>
+
+      <div class="box" style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-gold" data-action="export">📋 نسخ بيانات المنيو (JSON)</button>
+        <button class="btn btn-line" data-action="reset">↺ إعادة ضبط المنيو الافتراضي</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>مطعم برج الجدي</strong> — بغداد، منذ 1997
+  <div class="dev">
+    <span>تم تطوير النموذج التجريبي بواسطة شركة سما المعبر</span>
+    <button data-action="admin">لوحة المدير</button>
+  </div>
+</footer>
+
+<!-- ========== السلة ========== -->
+<div class="overlay" id="cartModal" hidden>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
+    <div class="panel-head"><h3>🛒 سلة الطلبات</h3><button class="close" data-action="close" aria-label="إغلاق">×</button></div>
+    <div class="panel-body">
+      <div id="cartLines"></div>
+      <form id="orderForm" novalidate>
+        <label class="lbl">نوع الطلب</label>
+        <div class="types">
+          <label><input type="radio" name="type" value="delivery" checked> توصيل للمنزل</label>
+          <label><input type="radio" name="type" value="pickup"> استلام من المطعم - سفري</label>
+          <label><input type="radio" name="type" value="cashier"> طلب كاشير / طاولة</label>
+        </div>
+        <div id="tableBox" hidden>
+          <label class="lbl" for="oTable">رقم الطاولة (اختياري)</label>
+          <input class="field" id="oTable" inputmode="numeric" maxlength="10">
+        </div>
+        <label class="lbl" for="oName">الاسم</label>
+        <input class="field" id="oName" autocomplete="name">
+        <label class="lbl" for="oPhone">رقم الهاتف</label>
+        <input class="field" id="oPhone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXXX">
+        <div id="addrBox">
+          <label class="lbl" for="oAddr">المنطقة / العنوان في بغداد</label>
+          <textarea class="field" id="oAddr" rows="2" placeholder="مثال: المنصور، شارع 14 رمضان، قرب..."></textarea>
+        </div>
+        <label class="lbl" for="oNote">ملاحظات على الطلب</label>
+        <textarea class="field" id="oNote" rows="2" placeholder="مثال: صمون إضافي، حار..."></textarea>
+        <div class="totals" id="totals"></div>
+        <p class="error" id="orderError" role="alert" hidden></p>
+        <button class="btn btn-green" style="width:100%" id="sendBtn">إرسال الطلب للكاشير</button>
+        <button type="button" class="btn btn-line" style="width:100%;margin-top:8px" data-action="copy-order">🧾 نسخ الطلب</button>
+        <p id="waFallback" hidden style="text-align:center;margin-top:8px"><a id="waLink" target="_blank" rel="noopener" style="text-decoration:underline">إذا لم يفتح واتساب اضغط هنا</a></p>
+        <button type="button" class="del" data-action="clear-cart" style="display:block;margin:12px auto 0">إفراغ السلة</button>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<!-- ========== دخول المدير ========== -->
+<div class="overlay center" id="pinModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="دخول المدير">
+    <div class="panel-head"><h3>🔐 دخول المدير</h3><button class="close" data-action="close" aria-label="إغلاق">×</button></div>
+    <form class="panel-body" id="pinForm">
+      <label class="lbl" for="pin">رمز PIN</label>
+      <input class="field" id="pin" type="password" inputmode="numeric" autocomplete="off" dir="ltr">
+      <p class="error" id="pinError" role="alert" hidden>الرمز غير صحيح</p>
+      <button class="btn btn-red" style="width:100%;margin-top:12px">دخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- ========== تصدير JSON ========== -->
+<div class="overlay center" id="jsonModal" hidden>
+  <div class="modal wide" role="dialog" aria-modal="true" aria-label="بيانات المنيو">
+    <div class="panel-head"><h3>بيانات المنيو (JSON)</h3><button class="close" data-action="close" aria-label="إغلاق">×</button></div>
+    <div class="panel-body">
+      <p style="font-size:.88rem;margin-bottom:8px">لنشر التعديلات: في ملف <b>index.html</b> استبدل المصفوفة التي بعد <code dir="ltr">const DEFAULT_MENU =</code> بهذا النص.</p>
+      <p style="font-size:.88rem;margin-bottom:8px" id="jsonSettings"></p>
+      <textarea class="field json" id="jsonText" readonly></textarea>
+      <button class="btn btn-red" style="width:100%;margin-top:10px" data-action="copy">نسخ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== باركود الطلب ========== -->
+<div class="overlay center" id="qrModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-label="باركود الطلب">
+    <div class="panel-head"><h3>▦ باركود الطلب</h3><button class="close" data-action="close" aria-label="إغلاق">×</button></div>
+    <div class="panel-body">
+      <canvas id="qrCanvas" role="img" aria-label="رمز QR لرابط المنيو"></canvas>
+      <p class="qr-link" id="qrLink"></p>
+      <button class="btn btn-red" style="width:100%" data-action="copy-link">🔗 نسخ الرابط</button>
+      <button class="btn btn-line" style="width:100%;margin-top:8px" data-action="copy-order">🧾 نسخ نص الطلب للكاشير</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   ★★★ الإعدادات الأساسية — عدّل من هنا ★★★
+   ===================================================================== */
+const ADMIN_PIN = '723552';                 // رمز دخول المدير (غيّره من هنا)
+
+const DEFAULT_SETTINGS = {
+  deliveryFee: 5000,                      // أجور التوصيل بالدينار العراقي
+  whatsapp: '9647810456243'               // رقم الواتساب بالصيغة الدولية بدون +
+};
+
+/* الأقسام: id ثابت يُستخدم في الأصناف، و name هو العنوان الظاهر */
+const CATEGORIES = [
+  { id: 'sides', name: 'المقبلات والمشروبات', short: 'مقبلات ومشروبات' },
+  { id: 'kentucky', name: 'الكنتاكي والوجبات', short: 'كنتاكي' },
+  { id: 'pizza', name: 'البيتزا', short: 'بيتزا' },
+  { id: 'snack', name: 'سناك', short: 'سناك' },
+  { id: 'burger', name: 'البرگر (لحم عراقي خالص)', short: 'برگر' },
+  { id: 'shmeat', name: 'شاورما لحم', short: 'شاورما لحم' },
+  { id: 'shchk', name: 'شاورما دجاج', short: 'شاورما دجاج' },
+  { id: 'grill', name: 'المشاوي (لحومنا عراقية)', short: 'مشاوي' }
+];
+
+/* المنيو الافتراضي — الأسعار بالدينار العراقي.
+   كل صنف: إما price واحد، أو options لعدة أحجام / خيارات.
+   group: عنوان فرعي داخل القسم (اختياري)
+   available: true متوفر ، false نفد اليوم                              */
+const DEFAULT_MENU = [
+  /* ---------- المقبلات والمشروبات ---------- */
+  { id:'sides-1', cat:'sides', icon:'🥗', name:'صحن مقبلات', note:'', available:true, options:[{label:'صغير',price:2000},{label:'وسط',price:5000},{label:'كبير',price:8000}] },
+  { id:'sides-2', cat:'sides', icon:'🍟', name:'صحن فنگر', note:'', available:true, price:3000 },
+  { id:'sides-3', cat:'sides', icon:'🧀', name:'صحن فنگر بالجبن', note:'', available:true, price:4000 },
+  { id:'sides-4', cat:'sides', icon:'🥤', name:'مشروبات غازية', note:'', available:true, options:[{label:'كولا',price:500},{label:'فانتا',price:500},{label:'سبرايت',price:500}] },
+  { id:'sides-5', cat:'sides', icon:'🫖', name:'شاي', note:'', available:true, price:500 },
+  { id:'sides-6', cat:'sides', icon:'🥛', name:'لبن', note:'', available:true, price:500 },
+  { id:'sides-7', cat:'sides', icon:'💧', name:'مياه معدنية', note:'', available:true, price:250 },
+  { id:'sides-8', cat:'sides', icon:'🍊', name:'عصير برتقال فرش', note:'', available:true, price:4000 },
+
+  /* ---------- الكنتاكي والوجبات ---------- */
+  { id:'kentucky-9', cat:'kentucky', icon:'🍗', name:'كنتاكي', note:'دجاج كنتاكي عراقي', available:true, options:[{label:'3 قطع',price:8000},{label:'5 قطع مع كولا جوال',price:13000},{label:'10 قطع مع كولا جوال',price:22000},{label:'15 قطعة مع كولا جوال',price:32000}] },
+  { id:'kentucky-10', cat:'kentucky', icon:'🍗', name:'وجبة كرسبي', note:'', available:true, options:[{label:'5 قطع مع كولا',price:9000},{label:'8 قطع مع كولا جوال',price:14000}] },
+  { id:'kentucky-11', cat:'kentucky', icon:'🍚', name:'ريزو مقرمش', note:'', available:true, price:6000 },
+  { id:'kentucky-12', cat:'kentucky', icon:'🍚', name:'ريزو شاورما لحم', note:'', available:true, price:6000 },
+  { id:'kentucky-13', cat:'kentucky', icon:'🍚', name:'ريزو شاورما دجاج', note:'', available:true, price:6000 },
+
+  /* ---------- البيتزا ---------- */
+  { id:'pizza-14', cat:'pizza', icon:'🍕', name:'بيتزا خضروات', group:'البيتزا الخاصة', note:'', available:true, options:[{label:'وسط',price:10000},{label:'كبير',price:15000}] },
+  { id:'pizza-15', cat:'pizza', icon:'🍕', name:'بيتزا ماركريتا', group:'البيتزا الخاصة', note:'', available:true, options:[{label:'وسط',price:10000},{label:'كبير',price:15000}] },
+  { id:'pizza-16', cat:'pizza', icon:'🍕', name:'بيتزا الفصول الأربعة + كولا', group:'البيتزا الخاصة', note:'', available:true, price:18000 },
+  { id:'pizza-17', cat:'pizza', icon:'🍕', name:'بيتزا برج الجدي + كولا', group:'البيتزا الخاصة', note:'', available:true, price:18000 },
+  { id:'pizza-18', cat:'pizza', icon:'🍕', name:'بيتزا بيبروني', group:'البيتزا الخاصة', note:'', available:true, price:15000 },
+  { id:'pizza-19', cat:'pizza', icon:'🍕', name:'بيتزا إيطالي', group:'بيتزا إيطالي وباربيكيو', note:'عجينة خفيفة • حلقات بصل • جبن موزاريلا • شاورما لحم • دجاج • لحم مثروم • صوصج • بيبروني • علبة فنگر', available:true, options:[{label:'صغير',price:11000},{label:'وسط',price:16000}] },
+  { id:'pizza-20', cat:'pizza', icon:'🍕', name:'بيتزا باربيكيو', group:'بيتزا إيطالي وباربيكيو', note:'لحم مثروم عراقي • جبن • فطر • صلصة مدخنة • علبة فنگر', available:true, options:[{label:'صغير',price:11000},{label:'وسط',price:16000}] },
+  { id:'pizza-21', cat:'pizza', icon:'🍕', name:'بيتزا شاورما', group:'تشكيلة البيتزا', note:'', available:true, options:[{label:'لحم - صغير',price:11000},{label:'لحم - وسط + كولا',price:16000},{label:'لحم - كبير + كولا',price:22000},{label:'دجاج - صغير',price:11000},{label:'دجاج - وسط + كولا',price:16000},{label:'دجاج - كبير + كولا',price:22000}] },
+  { id:'pizza-22', cat:'pizza', icon:'🍕', name:'بيتزا متبل لحم', group:'تشكيلة البيتزا', note:'', available:true, options:[{label:'صغير',price:11000},{label:'وسط + كولا',price:16000},{label:'كبير + كولا',price:22000}] },
+  { id:'pizza-23', cat:'pizza', icon:'🍕', name:'بيتزا محشية الأطراف + كولا', group:'تشكيلة البيتزا', note:'', available:true, price:23000 },
+  { id:'pizza-24', cat:'pizza', icon:'🍕', name:'بيتزا صوصج', group:'تشكيلة البيتزا', note:'', available:true, options:[{label:'صغير',price:10000},{label:'وسط',price:13000},{label:'كبير + جوال',price:18000}] },
+
+  /* ---------- سناك ---------- */
+  { id:'snack-25', cat:'snack', icon:'🥪', name:'سكالوب دجاج', note:'', available:true, price:5500 },
+  { id:'snack-26', cat:'snack', icon:'🥪', name:'سكالوب دجاج بالجبن', note:'', available:true, price:6000 },
+  { id:'snack-27', cat:'snack', icon:'🥪', name:'طبق سكالوب دجاج', note:'', available:true, price:16000 },
+  { id:'snack-28', cat:'snack', icon:'🥪', name:'نصف طبق سكالوب دجاج', note:'', available:true, price:11000 },
+  { id:'snack-29', cat:'snack', icon:'🥪', name:'تويستر', note:'', available:true, price:5500 },
+  { id:'snack-30', cat:'snack', icon:'🥪', name:'زنجر', note:'', available:true, price:5500 },
+  { id:'snack-31', cat:'snack', icon:'🥪', name:'زنجر بالجبن', note:'', available:true, price:6000 },
+  { id:'snack-32', cat:'snack', icon:'🥪', name:'فلر', note:'', available:true, price:5500 },
+  { id:'snack-33', cat:'snack', icon:'🥪', name:'مطافي', note:'', available:true, price:5500 },
+  { id:'snack-34', cat:'snack', icon:'🌭', name:'صوصج', note:'', available:true, price:5000 },
+  { id:'snack-35', cat:'snack', icon:'🌭', name:'صوصج بالجبن', note:'', available:true, price:5500 },
+  { id:'snack-36', cat:'snack', icon:'🌭', name:'صوصج بالبيض', note:'', available:true, price:5500 },
+  { id:'snack-37', cat:'snack', icon:'🥪', name:'فاهيتا دجاج', note:'', available:true, price:5000 },
+  { id:'snack-38', cat:'snack', icon:'🥪', name:'ستيك دجاج', note:'', available:true, price:5000 },
+
+  /* ---------- البرگر (لحم عراقي خالص) ---------- */
+  { id:'burger-39', cat:'burger', icon:'🍔', name:'بيف برگر', group:'برگر لحم', note:'', available:true, price:5500 },
+  { id:'burger-40', cat:'burger', icon:'🍔', name:'بيف برگر بالجبن', group:'برگر لحم', note:'', available:true, price:6000 },
+  { id:'burger-41', cat:'burger', icon:'🍔', name:'بيف برگر بالبيض', group:'برگر لحم', note:'', available:true, price:6000 },
+  { id:'burger-42', cat:'burger', icon:'🍔', name:'بيف برگر بالفطر', group:'برگر لحم', note:'', available:true, price:6000 },
+  { id:'burger-43', cat:'burger', icon:'🍔', name:'بيف برگر دبل', group:'برگر لحم', note:'', available:true, price:9000 },
+  { id:'burger-44', cat:'burger', icon:'🍔', name:'بيف برگر برج الجدي', group:'برگر لحم', note:'مع جبن الموزاريلا + شاورما', available:true, price:9000 },
+  { id:'burger-45', cat:'burger', icon:'🍔', name:'وجبة برگر', group:'برگر لحم', note:'مع فنگر + كولا', available:true, price:8000 },
+  { id:'burger-46', cat:'burger', icon:'🍔', name:'برگر دجاج', group:'برگر دجاج', note:'', available:true, price:5000 },
+  { id:'burger-47', cat:'burger', icon:'🍔', name:'برگر دجاج بالجبن', group:'برگر دجاج', note:'', available:true, price:5500 },
+  { id:'burger-48', cat:'burger', icon:'🍔', name:'برگر دجاج برج الجدي', group:'برگر دجاج', note:'مع جبن الموزاريلا + شاورما', available:true, price:8000 },
+  { id:'burger-49', cat:'burger', icon:'🍔', name:'لغم برگر', group:'لغم برگر', note:'', available:true, options:[{label:'لحم',price:11000},{label:'دجاج',price:11000}] },
+  { id:'burger-50', cat:'burger', icon:'🍔', name:'برگر كلاسيك', group:'جديدنا ✨', note:'صوص • بصل حلقات • طماطة • علبة فنگر • كولا', available:true, price:6000 },
+  { id:'burger-51', cat:'burger', icon:'🍔', name:'برگر مكسيكي', group:'جديدنا ✨', note:'صلصة مكسيكية • بصل مكرمل • خس • فنگر • كولا', available:true, price:6000 },
+  { id:'burger-52', cat:'burger', icon:'🍔', name:'برگر عالفحم', group:'جديدنا ✨', note:'صلصة باربيكيو المدخنة • كول سلو • طماطة • علبة فنگر • كولا', available:true, price:6000 },
+
+  /* ---------- شاورما لحم ---------- */
+  { id:'shmeat-53', cat:'shmeat', icon:'🌯', name:'شاورما لحم', note:'', available:true, price:5500 },
+  { id:'shmeat-54', cat:'shmeat', icon:'🌯', name:'صاج لحم عربي', note:'', available:true, price:3500 },
+  { id:'shmeat-55', cat:'shmeat', icon:'🌯', name:'صاج لحم لبناني', note:'', available:true, price:6500 },
+  { id:'shmeat-56', cat:'shmeat', icon:'🌯', name:'وجبة صاج لحم', note:'مع علبة (مقبلات + فنگر)', available:true, price:7500 },
+  { id:'shmeat-57', cat:'shmeat', icon:'🌯', name:'صاج لحم إيطالي', note:'جبن موزاريلا', available:true, price:8000 },
+  { id:'shmeat-58', cat:'shmeat', icon:'🌯', name:'طبق هولندي لحم', note:'', available:true, price:8000 },
+  { id:'shmeat-59', cat:'shmeat', icon:'🌯', name:'نصف طبق شاورما لحم', note:'', available:true, price:11000 },
+  { id:'shmeat-60', cat:'shmeat', icon:'🌯', name:'طبق شاورما لحم', note:'', available:true, price:16000 },
+  { id:'shmeat-61', cat:'shmeat', icon:'🌯', name:'نصف كغم شاورما لحم', note:'مقبلات + فنگر + كولا جوال', available:true, price:25000 },
+  { id:'shmeat-62', cat:'shmeat', icon:'🌯', name:'1 كغم شاورما لحم', note:'2 مقبلات + 2 فنگر + 2 كولا جوال', available:true, price:50000 },
+
+  /* ---------- شاورما دجاج ---------- */
+  { id:'shchk-63', cat:'shchk', icon:'🌯', name:'شاورما دجاج', note:'', available:true, price:5000 },
+  { id:'shchk-64', cat:'shchk', icon:'🌯', name:'صاج دجاج عربي', note:'', available:true, price:3000 },
+  { id:'shchk-65', cat:'shchk', icon:'🌯', name:'صاج دجاج لبناني', note:'', available:true, price:6000 },
+  { id:'shchk-66', cat:'shchk', icon:'🌯', name:'وجبة صاج دجاج', note:'مع علبة + مقبلات', available:true, price:7000 },
+  { id:'shchk-67', cat:'shchk', icon:'🌯', name:'صاج دجاج إيطالي', note:'جبن موزاريلا', available:true, price:8000 },
+  { id:'shchk-68', cat:'shchk', icon:'🌯', name:'طبق هولندي دجاج', note:'', available:true, price:7000 },
+  { id:'shchk-69', cat:'shchk', icon:'🌯', name:'نصف طبق شاورما دجاج', note:'', available:true, price:10000 },
+  { id:'shchk-70', cat:'shchk', icon:'🌯', name:'طبق شاورما دجاج', note:'', available:true, price:15000 },
+  { id:'shchk-71', cat:'shchk', icon:'🌯', name:'نصف كغم شاورما دجاج', note:'مقبلات + فنگر + كولا جوال', available:true, price:20000 },
+  { id:'shchk-72', cat:'shchk', icon:'🌯', name:'1 كغم شاورما دجاج', note:'2 مقبلات + 2 فنگر + 2 كولا جوال', available:true, price:40000 },
+
+  /* ---------- المشاوي (لحومنا عراقية) ---------- */
+  { id:'grill-73', cat:'grill', icon:'🍢', name:'كباب لحم', group:'المشاوي', note:'', available:true, options:[{label:'نفر',price:22000},{label:'نصف نفر',price:11000}] },
+  { id:'grill-74', cat:'grill', icon:'🍢', name:'تكّة لحم', group:'المشاوي', note:'', available:true, options:[{label:'نفر',price:22000},{label:'نصف نفر',price:11000}] },
+  { id:'grill-75', cat:'grill', icon:'🍢', name:'معلاق', group:'المشاوي', note:'', available:true, options:[{label:'نفر',price:22000},{label:'نصف نفر',price:11000}] },
+  { id:'grill-76', cat:'grill', icon:'🍢', name:'تكّة دجاج', group:'المشاوي', note:'', available:true, options:[{label:'نفر',price:16000},{label:'نصف نفر',price:9000}] },
+  { id:'grill-77', cat:'grill', icon:'🍢', name:'كباب دجاج', group:'المشاوي', note:'', available:true, options:[{label:'نفر',price:16000},{label:'نصف نفر',price:9000}] },
+  { id:'grill-78', cat:'grill', icon:'🍢', name:'كلاوي أو قلب', group:'المشاوي', note:'', available:true, options:[{label:'كلاوي - نفر',price:20000},{label:'كلاوي - نصف نفر',price:11000},{label:'قلب - نفر',price:20000},{label:'قلب - نصف نفر',price:11000}] },
+  { id:'grill-79', cat:'grill', icon:'🍢', name:'شيش لية', group:'المشاوي', note:'', available:true, price:4000 },
+  { id:'grill-80', cat:'grill', icon:'🍢', name:'بيض غنم', group:'تشكيلة المشاوي', note:'', available:true, options:[{label:'نفر',price:18000},{label:'نصف نفر',price:10000}] },
+  { id:'grill-81', cat:'grill', icon:'🍢', name:'مشاوي مشكل', group:'تشكيلة المشاوي', note:'', available:true, options:[{label:'نفر',price:22000},{label:'نصف نفر',price:11000}] },
+  { id:'grill-82', cat:'grill', icon:'🍢', name:'شيش طاووق', group:'تشكيلة المشاوي', note:'', available:true, options:[{label:'نفر',price:16000},{label:'نصف نفر',price:9000}] },
+  { id:'grill-83', cat:'grill', icon:'🫓', name:'عرايس دجاج', group:'تشكيلة المشاوي', note:'', available:true, price:17000 },
+  { id:'grill-84', cat:'grill', icon:'🫓', name:'عرايس لحم', group:'تشكيلة المشاوي', note:'', available:true, price:22000 },
+  { id:'grill-85', cat:'grill', icon:'🍖', name:'صحن برج الجدي لشخصين', group:'تشكيلة المشاوي', note:'مشاوي مشكل لشخصين + عرايس', available:true, price:50000 }
+];
+
+/* ===================== التخزين المحلي ===================== */
+const KEY_DATA = 'burj_data_v1';
+const KEY_CART = 'burj_cart_v1';
+/* بصمة البيانات الافتراضية: إذا عدّلت الكود ونشرته، تُهمل النسخة المحفوظة القديمة تلقائياً */
+const BASE = (() => {
+  let h = 0;
+  for (const c of JSON.stringify([DEFAULT_MENU, DEFAULT_SETTINGS])) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return h;
+})();
+
+const clone = v => JSON.parse(JSON.stringify(v));
+function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+function write(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+
+let menu, settings, cart;
+function loadData() {
+  const d = read(KEY_DATA);
+  const ok = d && d.base === BASE && Array.isArray(d.menu) && d.settings;
+  menu = ok ? d.menu : clone(DEFAULT_MENU);
+  settings = ok ? d.settings : clone(DEFAULT_SETTINGS);
+}
+function saveData(msg) {
+  const ok = write(KEY_DATA, { base: BASE, menu, settings });
+  toast(ok ? msg : 'تعذّر الحفظ في هذا المتصفح');
+  renderAll();
+}
+function loadCart() {
+  const c = read(KEY_CART);
+  cart = Array.isArray(c) ? c.filter(l => l && l.id && l.qty > 0) : [];
+}
+const saveCart = () => write(KEY_CART, cart);
+
+/* ===================== أدوات مساعدة ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => Number(n).toLocaleString('en-US') + ' د.ع';
+/* تحويل الأرقام العربية إلى إنكليزية */
+const latin = s => String(s).replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 1776);
+function parsePrice(s) {
+  const t = latin(s).replace(/[,٬\s]/g, '');
+  return /^\d{1,9}$/.test(t) ? Number(t) : null;
+}
+/* توحيد البحث (همزات، تاء مربوطة...) */
+const norm = s => latin(s).toLowerCase().replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/گ/g, 'ك').replace(/برجر/g, 'بركر').trim();
+const optionsOf = item => item.options || [{ label: '', price: item.price }];
+const findItem = id => menu.find(i => i.id === id);
+let toastTimer;
+function toast(msg, withCashier) {
+  const t = $('toast');
+  t.innerHTML = `<span>${esc(msg)}</span>` + (withCashier ? '<button type="button" data-action="to-cashier">إرسال للكاشير</button>' : '');
+  t.classList.toggle('with-action', Boolean(withCashier));
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.hidden = true, withCashier ? 5000 : 2200);
+}
+
+/* ===================== واجهة الزبائن ===================== */
+let activeCat = 'all';
+
+function renderTabs() {
+  $('nav').innerHTML = CATEGORIES.map(c => `<button data-action="goto" data-cat="${c.id}">${c.short}</button>`).join('');
+  $('tabs').innerHTML = [{ id:'all', name:'الكل' }, ...CATEGORIES]
+    .map(c => `<button class="tab ${c.id === activeCat ? 'active' : ''}" aria-pressed="${c.id === activeCat}" data-action="tab" data-cat="${c.id}">${c.name}</button>`).join('');
+}
+
+function cardHTML(item) {
+  const opts = optionsOf(item), out = !item.available;
+  const select = item.options
+    ? `<select class="field" aria-label="خيار ${esc(item.name)}" data-opt ${out ? 'disabled' : ''}>${opts.map((o, i) => `<option value="${i}">${esc(o.label)} — ${money(o.price)}</option>`).join('')}</select>` : '';
+  return `<article class="card ${out ? 'out' : ''}" data-id="${esc(item.id)}">
+    ${out ? '<span class="out-tag">نفد اليوم</span>' : ''}
+    <div class="icon" aria-hidden="true">${esc(item.icon || '🍽️')}</div>
+    <h4>${esc(item.name)}</h4>
+    <p class="note">${esc(item.note)}</p>
+    ${select}
+    <div class="card-foot">
+      <span class="price">${money(opts[0].price)}</span>
+      <button class="btn btn-red btn-sm" data-action="add" ${out ? 'disabled' : ''}>${out ? 'غير متوفر' : '+ أضف للسلة'}</button>
+    </div>
+  </article>`;
+}
+
+const catName = id => (CATEGORIES.find(c => c.id === id) || {}).name || '';
+/* يبحث في اسم الصنف والقسم والعنوان الفرعي، بأي ترتيب للكلمات */
+function matches(item, query) {
+  const text = norm(`${item.name} ${catName(item.cat)} ${item.group || ''}`);
+  return norm(query).split(/\s+/).every(w => text.includes(w));
+}
+
+function renderMenu() {
+  const q = $('search').value;
+  const html = CATEGORIES.filter(c => activeCat === 'all' || c.id === activeCat).map(c => {
+    const items = menu.filter(i => i.cat === c.id && matches(i, q));
+    if (!items.length) return '';
+    const groups = [...new Set(items.map(i => i.group || ''))];
+    return `<h3 class="cat-title" id="cat-${c.id}">${c.name}</h3>` + groups.map(g =>
+      (g ? `<h4 class="group-title">${esc(g)}</h4>` : '') + `<div class="grid">${items.filter(i => (i.group || '') === g).map(cardHTML).join('')}</div>`
+    ).join('');
+  }).join('');
+  $('list').innerHTML = html || '<p class="empty">لا توجد وجبات مطابقة لبحثك.</p>';
+}
+
+/* ===================== السلة ===================== */
+/* بيانات سطر السلة بالسعر الحالي من المنيو */
+function lineInfo(l) {
+  const item = findItem(l.id);
+  const opt = item && optionsOf(item).find(o => o.label === l.opt);
+  return { item, opt, ok: Boolean(item && opt && item.available) };
+}
+const orderType = () => document.querySelector('input[name="type"]:checked').value;
+const isDelivery = () => orderType() === 'delivery';
+function totals() {
+  const sub = cart.reduce((s, l) => { const i = lineInfo(l); return i.ok ? s + i.opt.price * l.qty : s; }, 0);
+  const fee = isDelivery() && sub > 0 ? settings.deliveryFee : 0;
+  return { sub, fee, total: sub + fee };
+}
+
+function addToCart(id, optIndex) {
+  const item = findItem(id);
+  if (!item || !item.available) return;
+  const opt = optionsOf(item)[optIndex].label;
+  const line = cart.find(l => l.id === id && l.opt === opt);
+  if (line) line.qty = Math.min(line.qty + 1, 99);
+  else cart.push({ id, opt, qty: 1, note: '', name: item.name });
+  saveCart(); renderCart(); toast('تمت إضافة ' + item.name, true);
+}
+
+function renderCart() {
+  $('count').textContent = cart.reduce((s, l) => s + l.qty, 0);
+  $('cartLines').innerHTML = cart.length ? cart.map((l, n) => {
+    const { item, opt, ok } = lineInfo(l);
+    return `<div class="line ${ok ? '' : 'bad'}" data-n="${n}">
+      <div class="line-top"><div><b>${esc(item ? item.name : l.name)}</b>${l.opt ? ` <small>(${esc(l.opt)})</small>` : ''}</div>
+      <span class="price">${ok ? money(opt.price * l.qty) : '—'}</span></div>
+      ${ok ? '' : '<p class="error">لم يعد متوفراً، يرجى حذفه</p>'}
+      <div class="line-ctl">
+        <div class="qty"><button type="button" data-action="inc" aria-label="زيادة">+</button><b>${l.qty}</b><button type="button" data-action="dec" aria-label="إنقاص">−</button></div>
+        <button type="button" class="del" data-action="remove">🗑 حذف</button>
+      </div>
+      <input class="field" data-note maxlength="150" value="${esc(l.note)}" placeholder="ملاحظة: بدون طماطة، حار..." aria-label="ملاحظة الصنف">
+    </div>`;
+  }).join('') : '<p class="empty">السلة فارغة، أضف وجبتك المفضلة 😋</p>';
+  renderTotals();
+}
+
+function renderTotals() {
+  const t = totals(), type = orderType(), d = type === 'delivery';
+  $('addrBox').hidden = !d;
+  $('tableBox').hidden = type !== 'cashier';
+  $('totals').innerHTML = `<div><span>المجموع الفرعي</span><span>${money(t.sub)}</span></div>
+    <div><span>أجور التوصيل</span><span>${d ? money(t.fee) : 'لا توجد'}</span></div>
+    <div class="grand"><span>المجموع الكلي</span><span>${money(t.total)}</span></div>`;
+  $('sendBtn').disabled = !cart.length;
+  $('orderError').hidden = true;
+  $('waFallback').hidden = true;
+}
+
+/* ===================== رقم الطلب ===================== */
+const KEY_ORDER = 'burj_order_v1';
+let lastOrder = null;
+/* يبقى الرقم نفسه للطلب نفسه (نسخ ثم إرسال)، ويتغير إذا تغيرت السلة أو مرت 30 دقيقة */
+function orderNumber() {
+  const sig = JSON.stringify([orderType(), cart.map(l => [l.id, l.opt, l.qty])]);
+  const o = read(KEY_ORDER) || lastOrder, now = Date.now();
+  if (o && o.sig === sig && now - o.time < 30 * 60000) return o.no;
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const no = `#BJ-${p(d.getFullYear() % 100)}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+  lastOrder = { no, sig, time: now };
+  write(KEY_ORDER, lastOrder);
+  return no;
+}
+
+/* ===================== نص الطلب وإرساله للكاشير ===================== */
+const TYPE_NAMES = { delivery: 'توصيل للمنزل 🛵', pickup: 'استلام من المطعم - سفري 🥡', cashier: 'طلب كاشير / طاولة 🍽️' };
+
+function buildMessage() {
+  const type = orderType(), d = type === 'delivery', t = totals();
+  const name = $('oName').value.trim(), addr = $('oAddr').value.trim(), note = $('oNote').value.trim();
+  const phone = latin($('oPhone').value).replace(/[\s-]/g, ''), table = $('oTable').value.trim();
+  const lines = cart.map((l, n) => {
+    const { item, opt } = lineInfo(l);
+    return `${n + 1}) ${item.name}${l.opt ? ` (${l.opt})` : ''}\n   الكمية: ${l.qty} × ${money(opt.price)} = ${money(opt.price * l.qty)}`
+      + (l.note.trim() ? `\n   📝 ${l.note.trim()}` : '');
+  });
+  const customer = [
+    ...(name ? [`الاسم: ${name}`] : []),
+    ...(phone ? [`الهاتف: ${phone}`] : []),
+    ...(d && addr ? [`العنوان: ${addr}`] : []),
+    ...(type === 'cashier' && table ? [`رقم الطاولة: ${table}`] : []),
+    ...(note ? [`ملاحظات: ${note}`] : [])
+  ];
+  return [
+    '*طلب جديد - مطعم برج الجدي* 🍽️',
+    `*رقم الطلب:* ${orderNumber()}`,
+    `*نوع الطلب:* ${TYPE_NAMES[type]}`,
+    '', '*الأصناف:*', ...lines, '',
+    `المجموع الفرعي: ${money(t.sub)}`,
+    ...(d ? [`أجور التوصيل: ${money(t.fee)}`] : []),
+    `*المجموع الكلي: ${money(t.total)}*`,
+    ...(customer.length ? ['', '*بيانات الزبون:*', ...customer] : [])
+  ].join('\n');
+}
+
+function cartProblem() {
+  if (!cart.length) return 'السلة فارغة';
+  if (cart.some(l => !lineInfo(l).ok)) return 'احذف الأصناف غير المتوفرة من السلة أولاً';
+  return '';
+}
+
+function sendOrder(e) {
+  e.preventDefault();
+  const type = orderType(), atCashier = type === 'cashier';
+  const phone = latin($('oPhone').value).replace(/[\s-]/g, '');
+  document.querySelectorAll('#orderForm .field').forEach(f => f.classList.remove('invalid'));
+  const fail = (msg, id) => {
+    $('orderError').textContent = msg; $('orderError').hidden = false;
+    if (id) { $(id).classList.add('invalid'); $(id).focus(); }
+  };
+  if (cartProblem()) return fail(cartProblem());
+  /* طلب الكاشير / الطاولة: الاسم والهاتف اختياريان */
+  if (!atCashier && !$('oName').value.trim()) return fail('يرجى كتابة الاسم', 'oName');
+  if ((!atCashier || phone) && !/^(07\d{9}|(\+|00)?9647\d{9})$/.test(phone)) return fail('اكتب رقم هاتف عراقي صحيح، مثل 07XXXXXXXXX', 'oPhone');
+  if (type === 'delivery' && !$('oAddr').value.trim()) return fail('يرجى كتابة المنطقة / العنوان', 'oAddr');
+
+  const url = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(buildMessage())}`;
+  renderTotals();
+  $('waLink').href = url;
+  $('waFallback').hidden = false;
+  $('waLink').click();
+}
+
+/* ===================== النسخ والباركود ===================== */
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return toast('تم النسخ ✅'); } catch (e) {}
+  const box = document.createElement('textarea');
+  box.value = text; document.body.appendChild(box); box.select();
+  const ok = document.execCommand('copy'); box.remove();
+  toast(ok ? 'تم النسخ ✅' : 'تعذّر النسخ في هذا المتصفح');
+}
+const pageUrl = () => location.href.split(/[?#]/)[0];
+
+/* مولّد QR مدمج (وضع البايت، تصحيح L، الإصدارات 1-6 = حتى 134 بايت) */
+function qrMatrix(text) {
+  const bytes = [...new TextEncoder().encode(text)];
+  const table = [[19,7,1],[34,10,1],[55,15,1],[80,20,1],[108,26,1],[136,18,2]];
+  const v = table.findIndex(t => bytes.length <= t[0] - 2) + 1;
+  if (!v) return null;
+  const [cap, ecLen, blocks] = table[v - 1];
+  const bits = [];
+  const push = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  push(4, 4); push(bytes.length, 8); bytes.forEach(b => push(b, 8)); push(0, 4);
+  while (bits.length % 8) bits.push(0);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) data.push(parseInt(bits.slice(i, i + 8).join(''), 2));
+  for (let p = 236; data.length < cap; p ^= 236 ^ 17) data.push(p);
+  /* تصحيح الأخطاء Reed-Solomon */
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; };
+  const gen = Array(ecLen).fill(0); gen[ecLen - 1] = 1;
+  for (let i = 0, root = 1; i < ecLen; i++, root = mul(root, 2))
+    for (let j = 0; j < ecLen; j++) { gen[j] = mul(gen[j], root); if (j + 1 < ecLen) gen[j] ^= gen[j + 1]; }
+  const per = cap / blocks, parts = [], eccs = [];
+  for (let b = 0; b < blocks; b++) {
+    const part = data.slice(b * per, (b + 1) * per), rem = Array(ecLen).fill(0);
+    for (const x of part) { const f = x ^ rem.shift(); rem.push(0); gen.forEach((g, i) => rem[i] ^= mul(g, f)); }
+    parts.push(part); eccs.push(rem);
+  }
+  const words = [];
+  for (let i = 0; i < per; i++) parts.forEach(p => words.push(p[i]));
+  for (let i = 0; i < ecLen; i++) eccs.forEach(p => words.push(p[i]));
+  /* رسم المصفوفة */
+  const n = 17 + 4 * v;
+  const m = Array.from({ length: n }, () => Array(n).fill(false));
+  const fixed = m.map(r => r.slice());
+  const set = (x, y, dark) => { if (x >= 0 && y >= 0 && x < n && y < n) { m[y][x] = Boolean(dark); fixed[y][x] = true; } };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const square = (cx, cy, r, light) => {
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) set(cx + dx, cy + dy, !light.includes(Math.max(Math.abs(dx), Math.abs(dy))));
+  };
+  square(3, 3, 4, [2, 4]); square(n - 4, 3, 4, [2, 4]); square(3, n - 4, 4, [2, 4]);
+  if (v > 1) square(n - 7, n - 7, 2, [1]);
+  const fmt = i => (0x77C4 >>> i) & 1;
+  for (let i = 0; i <= 5; i++) set(8, i, fmt(i));
+  set(8, 7, fmt(6)); set(8, 8, fmt(7)); set(7, 8, fmt(8));
+  for (let i = 9; i < 15; i++) set(14 - i, 8, fmt(i));
+  for (let i = 0; i < 8; i++) set(n - 1 - i, 8, fmt(i));
+  for (let i = 8; i < 15; i++) set(8, n - 15 + i, fmt(i));
+  set(8, n - 8, true);
+  let k = 0;
+  for (let right = n - 1; right >= 1; right -= 2) {
+    if (right === 6) right = 5;
+    for (let step = 0; step < n; step++) for (let j = 0; j < 2; j++) {
+      const x = right - j, y = ((right + 1) & 2) === 0 ? n - 1 - step : step;
+      if (fixed[y][x]) continue;
+      const bit = k < words.length * 8 ? (words[k >>> 3] >>> (7 - (k & 7))) & 1 : 0;
+      k++;
+      m[y][x] = Boolean(bit ^ ((x + y) % 2 === 0));
+    }
+  }
+  return m;
+}
+
+function openQR() {
+  const url = pageUrl(), m = qrMatrix(url), canvas = $('qrCanvas');
+  $('qrLink').textContent = m ? url : 'الرابط أطول من سعة الباركود: ' + url;
+  canvas.hidden = !m;
+  if (m) {
+    const scale = 8, quiet = 4, size = (m.length + quiet * 2) * scale;
+    canvas.width = canvas.height = size;
+    const c = canvas.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, size, size);
+    c.fillStyle = '#000';
+    m.forEach((row, y) => row.forEach((dark, x) => { if (dark) c.fillRect((x + quiet) * scale, (y + quiet) * scale, scale, scale); }));
+  }
+  openModal('qrModal');
+}
+
+/* ===================== لوحة المدير ===================== */
+function renderAdmin() {
+  const av = menu.filter(i => i.available).length;
+  $('stats').innerHTML = [[menu.length, 'إجمالي الأصناف'], [av, 'المتوفرة حالياً'], [menu.length - av, 'غير المتوفرة'], [money(settings.deliveryFee), 'أجور التوصيل']]
+    .map(([v, t]) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`).join('');
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const q = norm($('adminSearch').value), cat = $('adminCat').value;
+  const items = menu.filter(i => (cat === 'all' || i.cat === cat) && norm(i.name).includes(q));
+  $('adminList').innerHTML = items.map(i => `<div class="row" data-id="${esc(i.id)}">
+    <div class="info"><b>${esc(i.icon || '🍽️')} ${esc(i.name)}</b><small>${esc((CATEGORIES.find(c => c.id === i.cat) || {}).name)}</small></div>
+    <div class="prices">${optionsOf(i).map((o, n) => `<label>${esc(o.label || 'السعر')} (د.ع)<input class="field" inputmode="numeric" data-price="${n}" value="${o.price}"></label>`).join('')}</div>
+    <label class="switch"><input type="checkbox" data-avail ${i.available ? 'checked' : ''}><span class="${i.available ? 'on' : 'off'}">${i.available ? 'متوفر' : 'غير متوفر'}</span></label>
+    <button class="del" data-action="delete">🗑 حذف</button>
+  </div>`).join('') || '<p class="empty">لا توجد أصناف مطابقة.</p>';
+}
+
+function showAdmin(on) {
+  $('adminView').hidden = !on;
+  $('customerView').hidden = on;
+  $('nav').hidden = on;
+  document.querySelector('.cart-btn').hidden = on;
+  if (on) { $('sFee').value = settings.deliveryFee; $('sPhone').value = settings.whatsapp; renderAdmin(); }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function exportJSON() {
+  $('jsonText').value = JSON.stringify(menu, null, 2);
+  $('jsonSettings').textContent = `وعدّل DEFAULT_SETTINGS إلى: أجور التوصيل ${settings.deliveryFee} ، الواتساب ${settings.whatsapp}`;
+  openModal('jsonModal');
+}
+async function copyJSON() {
+  const box = $('jsonText');
+  try { await navigator.clipboard.writeText(box.value); toast('تم النسخ ✅'); }
+  catch (e) { box.select(); toast(document.execCommand('copy') ? 'تم النسخ ✅' : 'حدد النص وانسخه يدوياً'); }
+}
+
+/* ===================== النوافذ ===================== */
+function openModal(id) { $(id).hidden = false; document.body.style.overflow = 'hidden'; }
+function closeModals() { document.querySelectorAll('.overlay').forEach(o => o.hidden = true); document.body.style.overflow = ''; }
+
+function renderAll() {
+  renderMenu(); renderCart();
+  if (!$('adminView').hidden) renderAdmin();
+}
+
+/* ===================== الأحداث ===================== */
+document.addEventListener('click', e => {
+  if (e.target.classList.contains('overlay')) return closeModals();
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const n = b.closest('.line')?.dataset.n;
+  const scrollTo = id => $(id)?.scrollIntoView();
+  switch (b.dataset.action) {
+    case 'open-cart': renderCart(); openModal('cartModal'); break;
+    case 'close': closeModals(); break;
+    case 'browse': scrollTo('menu'); break;
+    case 'order-now':
+      if (cart.length) { renderCart(); openModal('cartModal'); }
+      else { scrollTo('menu'); toast('اختر وجباتك ثم افتح السلة'); }
+      break;
+    case 'tab': activeCat = b.dataset.cat; renderTabs(); renderMenu(); break;
+    case 'goto': activeCat = 'all'; $('search').value = ''; renderTabs(); renderMenu(); scrollTo('cat-' + b.dataset.cat); break;
+    case 'add': {
+      const card = b.closest('.card');
+      addToCart(card.dataset.id, Number(card.querySelector('[data-opt]')?.value || 0));
+      break;
+    }
+    case 'inc': cart[n].qty = Math.min(cart[n].qty + 1, 99); saveCart(); renderCart(); break;
+    case 'dec': if (cart[n].qty > 1) cart[n].qty--; else cart.splice(n, 1); saveCart(); renderCart(); break;
+    case 'remove': cart.splice(n, 1); saveCart(); renderCart(); break;
+    case 'clear-cart': if (cart.length && confirm('إفراغ السلة؟')) { cart = []; saveCart(); renderCart(); } break;
+    case 'admin': $('pin').value = ''; $('pinError').hidden = true; openModal('pinModal'); $('pin').focus(); break;
+    case 'exit-admin': showAdmin(false); break;
+    case 'delete': {
+      const id = b.closest('.row').dataset.id;
+      if (confirm(`حذف "${findItem(id).name}" من المنيو؟`)) { menu = menu.filter(i => i.id !== id); saveData('تم حذف الصنف'); }
+      break;
+    }
+    case 'reset':
+      if (confirm('سيتم حذف كل تعديلاتك والرجوع للمنيو الافتراضي. متأكد؟')) {
+        try { localStorage.removeItem(KEY_DATA); } catch (err) {}
+        menu = clone(DEFAULT_MENU); settings = clone(DEFAULT_SETTINGS);
+        showAdmin(true); renderAll(); toast('تمت إعادة الضبط');
+      }
+      break;
+    case 'export': exportJSON(); break;
+    case 'copy': copyJSON(); break;
+    case 'qr': openQR(); break;
+    case 'copy-link': copyText(pageUrl()); break;
+    case 'copy-order': { const p = cartProblem(); if (p) toast(p); else copyText(buildMessage()); break; }
+    case 'to-cashier': $('toast').hidden = true; closeModals(); renderCart(); openModal('cartModal'); $('sendBtn').scrollIntoView({ block: 'end' }); break;
+  }
+});
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'type') renderTotals();
+  if (t.matches('[data-opt]')) {                       // تغيير خيار الوزن / القطعة
+    const card = t.closest('.card');
+    card.querySelector('.price').textContent = money(optionsOf(findItem(card.dataset.id))[t.value].price);
+  }
+  if (t.matches('[data-avail]')) {                     // مفتاح التوفر
+    findItem(t.closest('.row').dataset.id).available = t.checked;
+    saveData(t.checked ? 'أصبح الصنف متوفراً' : 'أصبح الصنف غير متوفر');
+  }
+  if (t.matches('[data-price]')) {                     // تعديل السعر
+    const item = findItem(t.closest('.row').dataset.id), v = parsePrice(t.value);
+    if (!v) { t.value = optionsOf(item)[t.dataset.price].price; return toast('اكتب سعراً صحيحاً أكبر من صفر'); }
+    if (item.options) item.options[t.dataset.price].price = v; else item.price = v;
+    saveData('تم حفظ السعر');
+  }
+});
+
+document.addEventListener('input', e => {
+  if (e.target.matches('[data-note]')) { cart[e.target.closest('.line').dataset.n].note = e.target.value; saveCart(); }
+});
+
+$('search').addEventListener('input', renderMenu);
+$('adminSearch').addEventListener('input', renderAdminList);
+$('adminCat').addEventListener('change', renderAdminList);
+$('orderForm').addEventListener('submit', sendOrder);
+
+$('pinForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (latin($('pin').value.trim()) === ADMIN_PIN) { closeModals(); showAdmin(true); }
+  else { $('pinError').hidden = false; $('pin').select(); }
+});
+
+$('settingsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const fee = parsePrice($('sFee').value);
+  let phone = latin($('sPhone').value).replace(/\D/g, '').replace(/^00/, '');
+  if (phone.startsWith('07')) phone = '964' + phone.slice(1);
+  if (fee === null) return toast('أجور التوصيل غير صحيحة');
+  if (!/^\d{10,15}$/.test(phone)) return toast('رقم الواتساب غير صحيح');
+  settings = { deliveryFee: fee, whatsapp: phone };
+  $('sFee').value = fee; $('sPhone').value = phone;
+  saveData('تم حفظ الإعدادات');
+});
+
+$('addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('aName').value.trim(), price = parsePrice($('aPrice').value);
+  if (!name) return toast('اكتب اسم الوجبة');
+  if (!price) return toast('اكتب سعراً صحيحاً');
+  menu.push({ id: 'n' + Date.now(), cat: $('aCat').value, icon: '🍽️', name, note: $('aNote').value.trim(), available: $('aAvail').value === '1', price });
+  e.target.reset();
+  saveData('تمت إضافة الوجبة');
+});
+
+/* مزامنة فورية بين التبويبات المفتوحة على نفس الجهاز */
+window.addEventListener('storage', () => { loadData(); loadCart(); renderAll(); });
+
+/* ===================== بدء التشغيل ===================== */
+const catOptions = CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+$('aCat').innerHTML = catOptions;
+$('adminCat').innerHTML = '<option value="all">كل الأقسام</option>' + catOptions;
+loadData(); loadCart(); renderTabs(); renderAll();
+</script>
+</body>
+</html>
